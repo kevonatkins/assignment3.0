@@ -9,8 +9,8 @@ class Operations:
     By using static methods, we can perform these operations without needing to create an instance of the class.
     """
 
-    @staticmethod
-    def addition(a: float, b: float) -> float:
+    
+    def addition(self, a:float, b: float) -> float:
         """
         This static method takes two numbers (a and b) and returns their sum (a + b).
         The 'float' in the parentheses indicates that both 'a' and 'b' should be numbers with decimal points.
@@ -19,8 +19,8 @@ class Operations:
         """
         return a + b  # This performs the addition of the two numbers and returns the result.
 
-    @staticmethod
-    def subtraction(a: float, b: float) -> float:
+    
+    def subtraction(self, a: float, b: float) -> float:
         """
         This static method takes two numbers (a and b) and returns their difference (a - b).
         Just like the addition method, it expects two numbers and returns their result.
@@ -28,8 +28,8 @@ class Operations:
         """
         return a - b  # This subtracts the second number (b) from the first number (a) and returns the result.
 
-    @staticmethod
-    def multiplication(a: float, b: float) -> float:
+   
+    def multiplication(self, a: float, b: float) -> float:
         """
         This static method takes two numbers (a and b) and returns their product (a * b).
         Multiplying means we take one number and increase it by the other number’s value repeatedly.
@@ -37,8 +37,8 @@ class Operations:
         """
         return a * b  # This multiplies the two numbers and returns the result.
 
-    @staticmethod
-    def division(a: float, b: float) -> float:
+   
+    def division(self, a: float, b: float) -> float:
         """
         This static method takes two numbers (a and b) and returns their quotient (a / b).
         Dividing means breaking the first number into equal parts based on the second number.
