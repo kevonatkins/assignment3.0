@@ -3,10 +3,12 @@ This file is the "app/calculator.py" file. It contains a simple calculator that 
 and divide numbers based on what the user types.
 """
 
+
 # First, we need to get some functions that can actually do the math for us. These functions (addition, 
 # subtraction, multiplication, and division) are in another file called "operations.py" in the "app" folder.
 # This is like opening a toolbox and pulling out the tools we need to do our math.
 from app.operations import Operations
+
 
 # Now we're going to create the main function called "calculator". 
 # A function is just a block of code that does something when you call it, kind of like a recipe that tells the 
@@ -17,6 +19,8 @@ def calculator():
     # First, we print a message to welcome the user to the calculator.
     print("Welcome to the calculator REPL! Type 'exit' to quit")
     
+    ops = Operations() # create the instance once 
+
     # This is the part where the calculator keeps running. The 'while True' means we are going to keep 
     # doing something (in this case, asking the user for input) until we tell it to stop.
     while True:
@@ -41,14 +45,14 @@ def calculator():
 
         # Now we check what operation the user asked for and call the right function (addition, subtraction, etc.).
         if operation == "add":
-            result = Operations.addition(num1, num2)  # We call the addition function to add the two numbers.
+            result = ops.addition(num1, num2)  # We call the addition function to add the two numbers.
         elif operation == "subtract":
-            result = Operations.subtraction(num1, num2)  # We call the subtraction function to subtract the two numbers.
+            result = ops.subtraction(num1, num2)  # We call the subtraction function to subtract the two numbers.
         elif operation == "multiply":
-            result = Operations.multiplication(num1, num2)  # We call the multiplication function to multiply the two numbers.
+            result = ops.multiplication(num1, num2)  # We call the multiplication function to multiply the two numbers.
         elif operation == "divide":
             try:
-                result = Operations.division(num1, num2)  # We call the division function to divide the two numbers.
+                result = ops.division(num1, num2)  # We call the division function to divide the two numbers.
             except ValueError as e:
                 # This part handles the case where someone tries to divide by zero, which we can't do.
                 # The division function will throw an error if someone tries dividing by zero, and we catch that error here.
