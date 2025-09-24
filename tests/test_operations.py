@@ -14,6 +14,7 @@ Prerequisites:
 - Basic knowledge of pytest framework.
 """
 
+from xml.etree.ElementPath import ops
 import pytest  # Import the pytest framework for writing and running tests
 from typing import Union  # Import Union for type hinting multiple possible types
 from app.operations import Operations  # Import the Operations class from the operations module
@@ -63,10 +64,12 @@ def test_addition(a: Number, b: Number, expected: Number) -> None:
     >>> test_addition(2, 3, 5)
     >>> test_addition(-1, 1, 0)
     """
-    # Create an instance of the Operations class
+    # Create an instance of the Operations class 
+
+    ops = Operations()
     
     # Call the 'addition' method with the provided arguments
-    result = Operations.addition(a, b)
+    result = ops.addition(a, b)
     
     # Assert that the result of addition(a, b) matches the expected value
     assert result == expected, f"Expected addition({a}, {b}) to be {expected}, but got {result}"
@@ -114,9 +117,9 @@ def test_subtraction(a: Number, b: Number, expected: Number) -> None:
     >>> test_subtraction(-5, -3, -2)
     """
     # Create an instance of the Operations class
-    
+    ops = Operations()
     # Call the 'subtraction' method with the provided arguments
-    result = Operations().subtraction(a, b)
+    result = ops.subtraction(a, b)
     
     # Assert that the result of subtraction(a, b) matches the expected value
     assert result == expected, f"Expected subtraction({a}, {b}) to be {expected}, but got {result}"
@@ -164,8 +167,10 @@ def test_multiplication(a: Number, b: Number, expected: Number) -> None:
     >>> test_multiplication(-2, -3, 6)
     """
     
+    ops = Operations()
+
     # Call the 'multiplication' method with the provided arguments
-    result = Operations.multiplication(a, b)
+    result = ops.multiplication(a, b)
     
     # Assert that the result of multiplication(a, b) matches the expected value
     assert result == expected, f"Expected multiplication({a}, {b}) to be {expected}, but got {result}"
@@ -175,7 +180,7 @@ def test_multiplication(a: Number, b: Number, expected: Number) -> None:
 # ---------------------------------------------
 
 @pytest.mark.parametrize(
-    "a, b, expected",
+    "a, b, expected", 
     [
         (6, 3, 2.0),           # Test dividing two positive integers
         (-6, -3, 2.0),         # Test dividing two negative integers
@@ -211,9 +216,12 @@ def test_division(a: Number, b: Number, expected: float) -> None:
     Example:
     >>> test_division(6, 3, 2.0)
     >>> test_division(-6, 3, -2.0)
+
     """
+    ops = Operations()
+    
     # Call the 'division' method with the provided arguments
-    result = Operations.division(a, b)
+    result = ops.division(a, b)
     
     # Assert that the result of division(a, b) matches the expected value
     assert result == expected, f"Expected division({a}, {b}) to be {expected}, but got {result}"
@@ -256,11 +264,11 @@ def test_division_by_zero(a: Number, b: Number) -> None:
     >>> test_division_by_zero(1, 0)
     >>> test_division_by_zero(-1, 0)
     """
-    
+    ops = Operations()
     # Use pytest's context manager to check for a ValueError when dividing by zero
     with pytest.raises(ValueError, match="Division by zero is not allowed.") as excinfo:
         # Attempt to divide 'a' by 'b', which should raise a ValueError
-        Operations.division(a, b)
+        ops.division(a, b)
     
     # Assert that the exception message contains the expected error message
     assert "Division by zero is not allowed." in str(excinfo.value), \
